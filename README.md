@@ -1,12 +1,12 @@
 # Synetra
 
-Supply chain resilience agent. Monitors global news, assesses risk to your supply chain, and drafts operational responses for human approval.
+Synetra works your supply chain 24/7 so you can sleep like a baby... Monitors global news, assesses risk to your supply chain, and drafts operational responses for human approval.
 
 Built with Google ADK and Gemini 2.5 Flash.
 
 ## Demo
 
-[![Watch the demo](https://img.youtube.com/vi/OvvPS1Mmwd8/0.jpg)](https://youtu.be/OvvPS1Mmwd8)
+https://github.com/user-attachments/assets/2f83cdf9-46cc-4203-be80-bec6f556fbe5
 
 ## Architecture
 
