@@ -1,14 +1,22 @@
-# Synetra
-
-Synetra works your supply chain 24/7 so you can sleep like a baby... Monitors global news, assesses risk to your supply chain, and drafts operational responses for human approval.
-
-Built with Google ADK and Gemini 2.5 Flash.
+<div align="center">
+  <img width="388" height="130" alt="image-removebg-preview (1)" src="https://github.com/user-attachments/assets/513a2e43-82d7-4dd7-8e71-a3f91da1aea8" />
+</div>
+<h1 align="center">
+    Synetra - Your 24/7 Supply Chain Agent 
+</h1>
+<p align="center">
+   Synetra works your supply chain 24/7 so you can sleep like a baby...
+</p>
 
 ## Demo
 
 https://github.com/user-attachments/assets/2f83cdf9-46cc-4203-be80-bec6f556fbe5
 
 ## Architecture
+
+Synetra Monitors global news, assesses risk to your supply chain, and drafts operational responses for human approval.
+
+Built with Google ADK and Gemini 2.5 Flash.
 
 A root coordinator agent delegates to five sub-agents:
 
