@@ -4,7 +4,9 @@ Supply chain resilience agent. Monitors global news, assesses risk to your suppl
 
 Built with Google ADK and Gemini 2.5 Flash.
 
-![Synetra Dashboard](screenshot.png)
+## Demo
+
+[![Watch the demo](https://img.youtube.com/vi/OvvPS1Mmwd8/0.jpg)](https://youtu.be/OvvPS1Mmwd8)
 
 ## Architecture
 
