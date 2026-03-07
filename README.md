@@ -1,5 +1,5 @@
 <div align="center">
-  <img width="388" height="130" alt="image-removebg-preview (1)" src="https://github.com/user-attachments/assets/513a2e43-82d7-4dd7-8e71-a3f91da1aea8" />
+  <img width="165" height="165" alt="synetra logog new" src="https://github.com/user-attachments/assets/46796356-3f9e-449c-a56b-8d2535369edf" />
 </div>
 <h1 align="center">
     Synetra - Your 24/7 Supply Chain Agent 
