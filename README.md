@@ -16,7 +16,7 @@ https://github.com/user-attachments/assets/2f83cdf9-46cc-4203-be80-bec6f556fbe5
 
 Synetra Monitors global news, assesses risk to your supply chain, and drafts operational responses for human approval.
 
-Built with Google ADK and Gemini 2.5 Flash.
+Agent built with Google ADK using Gemini 2.5 Flash.
 
 A root coordinator agent delegates to five sub-agents:
 
