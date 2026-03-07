@@ -301,7 +301,7 @@ export class PanelLayoutManager implements AppModule {
               • Prototype uses mock data for ERP, inventory, and supplier profiles<br>
               • AI-generated analysis may contain inaccuracies — always verify<br>
               • News classification uses keyword heuristics when Gemini quota is exhausted<br>
-              • No real email sending or ERP integration in demo mode
+              • No real email sending or ERP integration — actions are drafted for review only
             </div>
             <div>
               <div style="font-weight:700;color:#cc88ff;margin-bottom:4px;">Bias Mitigation</div>

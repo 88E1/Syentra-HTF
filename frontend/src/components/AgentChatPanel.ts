@@ -341,7 +341,6 @@ export class AgentChatPanel extends Panel {
     this.render();
     this.bindEvents();
     this.listenForNewAlerts();
-    this.listenForDemoMode();
     document.addEventListener('profile-updated', () => {
       this.render();
       this.bindEvents();
@@ -386,12 +385,6 @@ export class AgentChatPanel extends Panel {
     }) as EventListener);
   }
 
-  private listenForDemoMode(): void {
-    document.addEventListener('demo-trigger-chat', ((e: CustomEvent) => {
-      const prompt: string = e.detail?.prompt ?? '';
-      if (prompt) void this.sendMessage(prompt);
-    }) as EventListener);
-  }
 
   private async analyzeBatch(alerts: Array<{ title: string; message: string; severity: string; countries: string[] }>): Promise<void> {
     if (this.isAnalyzing) return;

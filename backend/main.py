@@ -169,22 +169,12 @@ class CompareRequest(BaseModel):
 
 
 # ---------------------------------------------------------------------------
-# Gap 1: Agent chat with reasoning traces
+# Agent chat with reasoning traces
 # ---------------------------------------------------------------------------
 
 @app.post("/api/agent/chat")
 async def agent_chat(req: ChatRequest):
-    global DEMO_MODE
     session_id = req.session_id or str(uuid.uuid4())
-
-    if DEMO_MODE:
-        await asyncio.sleep(2)
-        is_briefing = "[PROACTIVE SUPPLY CHAIN BRIEFING]" in req.message
-        return {
-            "response": DEMO_BRIEFING_RESPONSE if is_briefing else DEMO_RESPONSE,
-            "session_id": session_id,
-            "traces": DEMO_BRIEFING_TRACES if is_briefing else DEMO_TRACES,
-        }
 
     if not ADK_AVAILABLE:
         return {
@@ -236,7 +226,7 @@ async def agent_chat(req: ChatRequest):
 
 
 # ---------------------------------------------------------------------------
-# Gap 2: Human-in-the-loop action review
+# Human-in-the-loop action review
 # ---------------------------------------------------------------------------
 
 @app.post("/api/actions/review")
@@ -260,259 +250,9 @@ async def get_actions():
     return {"actions": pending_actions, "reviews": action_reviews}
 
 
-# ---------------------------------------------------------------------------
-# Gap 3: Demo mode
-# ---------------------------------------------------------------------------
-
-DEMO_ALERTS = [
-    {
-        "id": "demo-eq-taiwan",
-        "title": "M7.2 Earthquake strikes Hsinchu, Taiwan — semiconductor hub at risk",
-        "message": "Multiple chip fabrication facilities reported halted. TSMC and UMC production suspended.",
-        "severity": "critical",
-        "countries": ["TW"],
-        "source": "USGS / Reuters",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
-    },
-    {
-        "id": "demo-tsmc-halt",
-        "title": "TSMC halts production at 3 fabs following earthquake damage assessment",
-        "message": "Estimated 2-4 week production halt. Global chip supply impact expected within 10 days.",
-        "severity": "critical",
-        "countries": ["TW"],
-        "source": "Nikkei Asia",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
-    },
-    {
-        "id": "demo-shipping-delay",
-        "title": "Major shipping delays across East Asia ports following seismic activity",
-        "message": "Kaohsiung and Keelung ports operating at reduced capacity. Container rerouting to Busan and Yokohama.",
-        "severity": "high",
-        "countries": ["TW", "KR", "JP"],
-        "source": "Freightwaves",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
-    },
-    {
-        "id": "demo-supply-shortage",
-        "title": "Global semiconductor shortage warning issued by industry consortium",
-        "message": "SEMI and SIA issue joint advisory: expect 15-25% supply reduction for automotive and industrial chips over next 6 weeks.",
-        "severity": "high",
-        "countries": ["TW", "KR", "JP", "US", "DE"],
-        "source": "SEMI / SIA Advisory",
-        "timestamp": datetime.utcnow().isoformat() + "Z",
-    },
-]
-
-DEMO_PROMPT = """URGENT: A 7.2 magnitude earthquake has struck near Hsinchu, Taiwan - the heart of the global semiconductor manufacturing hub.
-Multiple chip fabrication facilities are reported to have halted production, including those operated by TSMC and other major foundries.
-
-As the Supply Chain Resilience Agent, I need you to:
-
-1. **Assess the situation**: Which of our suppliers are affected? What products are at risk?
-2. **Calculate risk exposure**: What is our disruption probability? How much revenue is at risk?
-3. **Generate mitigation strategies**: Give me at least 3 options with cost/time/risk trade-offs
-4. **Draft immediate actions**: Prepare supplier communications, PO adjustments, and executive escalation
-5. **Check historical context**: Have we dealt with similar disruptions before? What worked?
-
-This is a critical situation requiring immediate action."""
-
-DEMO_MODE = False
-
-DEMO_RESPONSE = """**CRITICAL SUPPLY CHAIN DISRUPTION — TAIWAN EARTHQUAKE ASSESSMENT**
-
-**1. SITUATION ANALYSIS (Perception Layer)**
-
-A M7.2 earthquake near Hsinchu, Taiwan has directly impacted our primary supplier **TechSemi Taiwan**, which supplies **60% of our semiconductor components**. Three TSMC fabrication facilities have halted production. Kaohsiung and Keelung ports are operating at reduced capacity.
-
-**Affected suppliers:**
-- **TechSemi Taiwan** (SUP-001) — 60% supply share, health score dropping to 35/100
-- **KoreaParts Co** (SUP-002) — 25% share, indirectly affected via shipping delays
-- **EuroComponents GmbH** (SUP-003) — 15% share, unaffected
-
-**Affected products:** Precision Control Units (PCU-100), Sensor Arrays (SA-200)
-
----
-
-**2. RISK ASSESSMENT (Risk Engine)**
-
-| Metric | Value |
-|--------|-------|
-| Disruption Probability | 85% |
-| Risk Score | 85/100 |
-| Revenue at Risk | €2,304,000 |
-| SLA Penalties (est.) | €900,000 |
-| Total Exposure | €3,204,000 |
-| Estimated Delay | 18 days |
-| Concentration Risk | HIGH (60% single-source) |
-
----
-
-**3. MITIGATION STRATEGIES (Planning Engine — 3 iterations, all approved)**
-
-**Strategy A — Emergency Supplier Switch**
-Switch 40% of TechSemi volume to KoreaParts Co. Cost: +15%, Lead time: 3 weeks, Risk reduction: 65%
-Overall score: 72.5 — STRONGLY RECOMMENDED
-
-**Strategy B — Buffer Stock Build**
-Increase EuroComponents order by 200% to bridge the gap. Cost: +22%, Lead time: 1 week, Risk reduction: 45%
-Overall score: 61.0 — RECOMMENDED
-
-**Strategy C — Customer SLA Renegotiation**
-Proactively notify key customers of potential delays and renegotiate delivery windows. Cost: 0%, Lead time: immediate, Risk reduction: 30%
-Overall score: 58.0 — RECOMMENDED
-
-**Strategy D — Combined A + C (Optimal)**
-Execute supplier switch AND proactive SLA renegotiation in parallel. Cost: +12%, Lead time: 2 weeks, Risk reduction: 80%
-Overall score: 82.0 — STRONGLY RECOMMENDED ✓
-
----
-
-**4. DRAFTED ACTIONS (Pending Your Approval)**
-
-**Action 1 — Urgent Supplier Email:**
-{
-  "to": "procurement@techsemitaiwan.com",
-  "subject": "[URGENT] Production Status Inquiry — Earthquake Impact Assessment",
-  "body": "Dear TechSemi Taiwan Team,\\n\\nWe are writing regarding the M7.2 earthquake near Hsinchu. As a critical partner supplying 60% of our semiconductor components, we urgently need:\\n\\n1. Current production status and estimated recovery timeline\\n2. Inventory levels of PCU-100 and SA-200 components at your facility\\n3. Any planned rerouting through alternative facilities\\n\\nPlease confirm receipt and provide your response within 24 hours.\\n\\nBest regards,\\nPrecision AutoTech GmbH\\nSupply Chain Operations",
-  "urgency": "critical",
-  "drafted_at": "2026-03-07T00:45:00Z",
-  "status": "pending_approval"
-}
-
-**Action 2 — Purchase Order Adjustment:**
-{
-  "product": "Precision Control Units (PCU-100)",
-  "current_quantity": 5000,
-  "recommended_quantity": 12000,
-  "change_pct": 140.0,
-  "reason": "Emergency buffer build via EuroComponents to offset TechSemi Taiwan production halt. 18-day disruption window requires 2.4x normal order volume.",
-  "suggested_at": "2026-03-07T00:45:00Z",
-  "status": "pending_approval",
-  "risk_level": "high"
-}
-
-**Action 3 — Executive Escalation:**
-{
-  "alert_type": "escalation",
-  "title": "Critical Supply Chain Disruption — Taiwan Earthquake",
-  "severity": "critical",
-  "summary": "M7.2 earthquake has halted our primary semiconductor supplier (60% of supply). Total exposure: €3.2M including €900K in potential SLA penalties. 18-day estimated delay. Recommended strategy: Combined supplier switch + customer notification (82/100 score).",
-  "recommended_action": "Approve emergency supplier switch to KoreaParts Co and initiate proactive SLA renegotiation with top 5 customers within 24 hours.",
-  "created_at": "2026-03-07T00:45:00Z",
-  "status": "pending_approval",
-  "escalated_to": "VP Operations"
-}
-
----
-
-**5. HISTORICAL CONTEXT (Memory)**
-
-Similar disruption found: **2024 Tainan Earthquake** (M6.4, Feb 2024). That event caused a 12-day delay with €1.1M revenue impact. Mitigation applied: dual-sourcing with KoreaParts. Effectiveness: 78%. Lesson learned: *"Initiate supplier switch within 48 hours — delays beyond that increased costs by 35%."*
-
-**Recommendation:** Act within 24 hours on Strategy D for optimal outcome."""
-
-DEMO_TRACES = [
-    {"agent": "supply_chain_coordinator", "type": "response", "timestamp": "2026-03-07T00:44:00Z"},
-    {"agent": "news_scanner", "type": "response", "timestamp": "2026-03-07T00:44:01Z"},
-    {"agent": "supplier_health_monitor", "type": "tool_call", "tool": "list_all_suppliers", "input": {}, "timestamp": "2026-03-07T00:44:01Z"},
-    {"agent": "supplier_health_monitor", "type": "tool_result", "tool": "list_all_suppliers", "output": "[{\"id\":\"SUP-001\",\"name\":\"TechSemi Taiwan\",\"share_pct\":60},{\"id\":\"SUP-002\",\"name\":\"KoreaParts Co\",\"share_pct\":25}]", "timestamp": "2026-03-07T00:44:02Z"},
-    {"agent": "supplier_health_monitor", "type": "tool_call", "tool": "calculate_supplier_health_score", "input": {"supplier_id": "SUP-001"}, "timestamp": "2026-03-07T00:44:02Z"},
-    {"agent": "supplier_health_monitor", "type": "tool_result", "tool": "calculate_supplier_health_score", "output": "{\"health_score\":35,\"delivery_reliability\":42,\"risk_count\":4}", "timestamp": "2026-03-07T00:44:03Z"},
-    {"agent": "erp_monitor", "type": "tool_call", "tool": "get_inventory_status", "input": {}, "timestamp": "2026-03-07T00:44:01Z"},
-    {"agent": "erp_monitor", "type": "tool_result", "tool": "get_inventory_status", "output": "{\"products\":[{\"id\":\"PCU-100\",\"stock\":5000,\"days_supply\":12}]}", "timestamp": "2026-03-07T00:44:02Z"},
-    {"agent": "erp_monitor", "type": "tool_call", "tool": "check_reorder_points", "input": {}, "timestamp": "2026-03-07T00:44:03Z"},
-    {"agent": "erp_monitor", "type": "tool_result", "tool": "check_reorder_points", "output": "{\"reorder_alerts\":[{\"id\":\"PCU-100\",\"status\":\"CRITICAL\"}]}", "timestamp": "2026-03-07T00:44:04Z"},
-    {"agent": "risk_engine_agent", "type": "tool_call", "tool": "calculate_risk_score", "input": {"disruption_type": "earthquake", "region": "Taiwan", "affected_supplier_ids": "SUP-001"}, "timestamp": "2026-03-07T00:44:05Z"},
-    {"agent": "risk_engine_agent", "type": "tool_result", "tool": "calculate_risk_score", "output": "{\"risk_score\":85,\"concentration_risk\":\"HIGH\",\"supplier_share_pct\":60}", "timestamp": "2026-03-07T00:44:06Z"},
-    {"agent": "risk_engine_agent", "type": "tool_call", "tool": "estimate_revenue_at_risk", "input": {"risk_score": 85, "affected_product_ids": "PCU-100,SA-200"}, "timestamp": "2026-03-07T00:44:06Z"},
-    {"agent": "risk_engine_agent", "type": "tool_result", "tool": "estimate_revenue_at_risk", "output": "{\"revenue_at_risk_eur\":2304000,\"sla_penalties_eur\":900000,\"estimated_delay_days\":18}", "timestamp": "2026-03-07T00:44:07Z"},
-    {"agent": "scenario_generator", "type": "tool_call", "tool": "compare_strategies", "input": {"strategies_json": "[{\"name\":\"Supplier Switch\",\"additional_cost_pct\":15,\"lead_time_weeks\":3,\"risk_reduction_pct\":65}]"}, "timestamp": "2026-03-07T00:44:08Z"},
-    {"agent": "scenario_generator", "type": "tool_result", "tool": "compare_strategies", "output": "{\"ranked_strategies\":[{\"name\":\"Combined A+C\",\"overall_score\":82.0}],\"best_strategy\":\"Combined A+C\"}", "timestamp": "2026-03-07T00:44:09Z"},
-    {"agent": "strategy_critic", "type": "response", "timestamp": "2026-03-07T00:44:10Z"},
-    {"agent": "draft_actions", "type": "tool_call", "tool": "draft_supplier_email", "input": {"supplier_name": "TechSemi Taiwan", "subject": "Production Status Inquiry", "urgency": "critical"}, "timestamp": "2026-03-07T00:44:11Z"},
-    {"agent": "draft_actions", "type": "tool_call", "tool": "suggest_po_adjustment", "input": {"product_name": "PCU-100", "current_quantity": 5000, "new_quantity": 12000}, "timestamp": "2026-03-07T00:44:11Z"},
-    {"agent": "draft_actions", "type": "tool_call", "tool": "create_escalation_alert", "input": {"title": "Critical Supply Chain Disruption", "severity": "critical"}, "timestamp": "2026-03-07T00:44:12Z"},
-    {"agent": "human_review", "type": "response", "timestamp": "2026-03-07T00:44:13Z"},
-    {"agent": "memory_agent", "type": "tool_call", "tool": "query_past_disruptions", "input": {"query": "earthquake Taiwan semiconductor"}, "timestamp": "2026-03-07T00:44:14Z"},
-    {"agent": "memory_agent", "type": "tool_result", "tool": "query_past_disruptions", "output": "{\"disruptions\":[{\"type\":\"earthquake\",\"region\":\"Taiwan\",\"date\":\"2024-02-15\",\"impact_days\":12}]}", "timestamp": "2026-03-07T00:44:15Z"},
-    {"agent": "memory_agent", "type": "tool_call", "tool": "log_disruption", "input": {"disruption_type": "earthquake", "region": "Taiwan", "severity": "critical"}, "timestamp": "2026-03-07T00:44:15Z"},
-]
-
-DEMO_BRIEFING_RESPONSE = """**KEY THREATS**
-- **Taiwan earthquake** — Direct hit on TechSemi Taiwan (60% of our semiconductor supply). TSMC fab halt will cascade to our PCU-100 and SA-200 production within 10 days.
-- **East Asia shipping delays** — Kaohsiung port reduced capacity affects inbound from Taiwan and Korea. Expect 5-8 day additional transit time.
-
-**FINANCIAL EXPOSURE**
-- Procurement: +15-22% on emergency sourcing from alternatives
-- Shipping: +€120K for container rerouting via Busan
-- Revenue at risk: €2.3M over 18-day disruption window
-- SLA penalties: up to €900K if customer deliveries slip
-
-**TOP 3 ACTIONS**
-1. **Contact TechSemi Taiwan NOW** — Get production status and recovery ETA. Timeline: today.
-2. **Activate KoreaParts emergency capacity** — Begin supplier switch for 40% of volume. Timeline: 48 hours.
-3. **Notify top 5 customers** — Proactive SLA renegotiation before penalties trigger. Timeline: this week.
-
-**RISK RATING:** CRITICAL — Primary supplier halted, high concentration risk, immediate action required.
-
----
-
-**DRAFTED ACTIONS (Pending Your Approval)**
-
-**Action 1 — Supplier Status Inquiry:**
-{
-  "to": "procurement@techsemitaiwan.com",
-  "subject": "[URGENT] Earthquake Impact — Production Status Request",
-  "body": "Dear TechSemi Taiwan Team,\\n\\nFollowing the earthquake near Hsinchu, we need an immediate status update on:\\n\\n1. Current fab production status and estimated recovery timeline\\n2. Available inventory of PCU-100 and SA-200 components\\n3. Any contingency plans for alternate facility routing\\n\\nPlease respond within 24 hours. This is a priority escalation.\\n\\nRegards,\\nSupply Chain Operations",
-  "urgency": "critical",
-  "drafted_at": "2026-03-07T00:45:00Z",
-  "status": "pending_approval"
-}
-
-**Action 2 — Emergency PO to KoreaParts:**
-{
-  "product": "Sensor Arrays (SA-200)",
-  "current_quantity": 3000,
-  "recommended_quantity": 7500,
-  "change_pct": 150.0,
-  "reason": "Emergency sourcing to offset TechSemi Taiwan halt. Redirecting 40% of volume to KoreaParts Co as primary backup supplier during disruption window.",
-  "suggested_at": "2026-03-07T00:45:00Z",
-  "status": "pending_approval",
-  "risk_level": "high"
-}
-
-**Action 3 — Customer Notification:**
-{
-  "to": "key-accounts@precisionautotech.com",
-  "subject": "Proactive Notice — Potential Delivery Delay for PCU-100 Orders",
-  "body": "Dear Valued Customer,\\n\\nWe are proactively informing you of a potential 10-15 day delay on Precision Control Unit (PCU-100) deliveries due to a supplier disruption in Taiwan.\\n\\nWe have already activated contingency sourcing and expect to minimize impact. Our team will provide weekly updates.\\n\\nWe appreciate your partnership and are committed to transparent communication.\\n\\nBest regards,\\nPrecision AutoTech GmbH",
-  "urgency": "high",
-  "drafted_at": "2026-03-07T00:45:00Z",
-  "status": "pending_approval"
-}"""
-
-DEMO_BRIEFING_TRACES = [
-    {"agent": "supply_chain_coordinator", "type": "response", "timestamp": "2026-03-07T00:44:00Z"},
-    {"agent": "risk_engine_agent", "type": "tool_call", "tool": "calculate_risk_score", "input": {"disruption_type": "earthquake", "region": "Taiwan", "affected_supplier_ids": "SUP-001"}, "timestamp": "2026-03-07T00:44:01Z"},
-    {"agent": "risk_engine_agent", "type": "tool_result", "tool": "calculate_risk_score", "output": "{\"risk_score\":85,\"concentration_risk\":\"HIGH\"}", "timestamp": "2026-03-07T00:44:02Z"},
-    {"agent": "risk_engine_agent", "type": "tool_call", "tool": "estimate_revenue_at_risk", "input": {"risk_score": 85, "affected_product_ids": "PCU-100,SA-200"}, "timestamp": "2026-03-07T00:44:03Z"},
-    {"agent": "risk_engine_agent", "type": "tool_result", "tool": "estimate_revenue_at_risk", "output": "{\"revenue_at_risk_eur\":2304000,\"sla_penalties_eur\":900000}", "timestamp": "2026-03-07T00:44:04Z"},
-]
-
-
-@app.post("/api/demo/trigger")
-async def trigger_demo():
-    global DEMO_MODE
-    DEMO_MODE = True
-    from alert_fetcher import live_alerts
-    for alert in DEMO_ALERTS:
-        if not any(a.get("id") == alert["id"] for a in live_alerts):
-            live_alerts.append(alert)
-    return {"alerts": DEMO_ALERTS, "prompt": DEMO_PROMPT}
-
 
 # ---------------------------------------------------------------------------
-# Gap 4: Proactive inventory & supplier health monitoring
+# Proactive inventory & supplier health monitoring
 # ---------------------------------------------------------------------------
 
 async def inventory_check_loop():
@@ -565,7 +305,7 @@ async def inventory_check_loop():
 
 
 # ---------------------------------------------------------------------------
-# Gap 5: Supplier health endpoint
+# Supplier health endpoint
 # ---------------------------------------------------------------------------
 
 @app.get("/api/suppliers/health")
@@ -591,7 +331,7 @@ async def get_supplier_health():
 
 
 # ---------------------------------------------------------------------------
-# Gap 6: What-if simulation compare endpoint
+# What-if simulation compare endpoint
 # ---------------------------------------------------------------------------
 
 @app.post("/api/simulate/compare")
