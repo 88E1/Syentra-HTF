@@ -1,0 +1,45 @@
+{
+  "company_name": "Precision AutoTech GmbH",
+  "industry": "Automotive Parts",
+  "products": "ECU housings, sensor brackets, connector assemblies, power distribution units",
+  "country": "DE",
+  "revenue_eur": 180000000,
+  "employees": 1200,
+  "destination_countries": ["DE", "FR", "IT", "ES", "US", "CN", "JP"],
+  "source_countries": ["TW", "KR", "DE", "CN", "JP"],
+  "suppliers": [
+    {
+      "id": "SUP001",
+      "name": "TechSemi Taiwan",
+      "country": "TW",
+      "share_pct": 60,
+      "products": ["semiconductors", "IC chips", "microcontrollers"],
+      "lead_time_weeks": 5,
+      "lat": 24.8,
+      "lon": 120.97
+    },
+    {
+      "id": "SUP002",
+      "name": "KoreaParts Co.",
+      "country": "KR",
+      "share_pct": 25,
+      "products": ["capacitors", "resistors", "PCB assemblies"],
+      "lead_time_weeks": 3,
+      "lat": 37.56,
+      "lon": 126.97
+    },
+    {
+      "id": "SUP003",
+      "name": "EuroComponents AG",
+      "country": "DE",
+      "share_pct": 15,
+      "products": ["connectors", "housings", "mechanical parts"],
+      "lead_time_weeks": 1,
+      "lat": 48.78,
+      "lon": 9.18
+    }
+  ],
+  "sla_on_time_pct": 98,
+  "sla_penalty_per_day_eur": 50000,
+  "buffer_inventory_weeks": 2
+}

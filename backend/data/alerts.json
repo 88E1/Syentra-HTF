@@ -1,0 +1,222 @@
+[
+  {
+    "id": "ALR001",
+    "title": "Typhoon Gaemi approaching Taiwan, semiconductor fabs at risk",
+    "message": "Category 4 typhoon forecast to make landfall in southern Taiwan within 48 hours. TSMC and UMC fabs in Kaohsiung and Tainan may halt production for 3-5 days. Shipping from Kaohsiung port expected to suspend.",
+    "severity": "critical",
+    "countries": ["TW"],
+    "region": "Asia",
+    "source": "Reuters",
+    "category": "natural_disaster",
+    "timestamp": "2026-03-06T06:00:00Z"
+  },
+  {
+    "id": "ALR002",
+    "title": "Shanghai port congestion worsens as dwell times spike 40%",
+    "message": "Container dwell times at Shanghai port increased 40% over the past week due to labor shortages and surging export volume. Average vessel wait time now 4.2 days, up from 1.8 days last month.",
+    "severity": "medium",
+    "countries": ["CN"],
+    "region": "Asia",
+    "source": "Bloomberg",
+    "category": "logistics",
+    "timestamp": "2026-03-06T04:30:00Z"
+  },
+  {
+    "id": "ALR003",
+    "title": "EU imposes 25% tariff on Chinese EV battery components",
+    "message": "European Commission announced 25% provisional tariffs on electric vehicle battery components and motor assemblies imported from China, effective April 1. Impacts lithium-ion cells, battery management systems, and power inverters.",
+    "severity": "high",
+    "countries": ["CN", "DE", "FR", "IT", "ES", "NL", "PL", "SE", "BE", "AT", "CZ", "RO"],
+    "region": "Europe",
+    "source": "Financial Times",
+    "category": "geopolitical",
+    "timestamp": "2026-03-06T08:00:00Z"
+  },
+  {
+    "id": "ALR004",
+    "title": "M6.2 earthquake hits Osaka region, factories inspecting damage",
+    "message": "Magnitude 6.2 earthquake struck 45km southwest of Osaka. No tsunami warning issued. Minor structural damage reported near industrial zones in Sakai. Several electronics assembly plants conducting safety inspections before resuming operations.",
+    "severity": "low",
+    "countries": ["JP"],
+    "region": "Asia",
+    "source": "Associated Press",
+    "category": "natural_disaster",
+    "timestamp": "2026-03-06T02:15:00Z"
+  },
+  {
+    "id": "ALR005",
+    "title": "Samsung, SK Hynix report surging lead times on memory chips",
+    "message": "Samsung and SK Hynix report increased lead times for DRAM and NAND flash modules due to surging AI server demand. Lead times extended from 8 weeks to 14 weeks for high-bandwidth memory (HBM3E).",
+    "severity": "medium",
+    "countries": ["KR"],
+    "region": "Asia",
+    "source": "Nikkei Asia",
+    "category": "supply_shortage",
+    "timestamp": "2026-03-05T14:00:00Z"
+  },
+  {
+    "id": "ALR006",
+    "title": "Rhine River barge capacity drops to 30% on low water levels",
+    "message": "Water levels at Kaub gauge dropped below 100cm, forcing barges to operate at 30% capacity. Chemical and raw material shipments along the Rhine corridor face 2-3 week delays between Rotterdam, Duisburg, and Basel.",
+    "severity": "medium",
+    "countries": ["DE", "NL", "CH"],
+    "region": "Europe",
+    "source": "Wall Street Journal",
+    "category": "logistics",
+    "timestamp": "2026-03-05T10:00:00Z"
+  },
+  {
+    "id": "ALR007",
+    "title": "India restricts rare earth exports effective immediately",
+    "message": "Indian Ministry of Commerce issued notice restricting export of processed rare earth oxides. Neodymium and praseodymium exports now require new licensing. Expected to impact magnet and motor manufacturers globally.",
+    "severity": "high",
+    "countries": ["IN"],
+    "region": "Asia",
+    "source": "Reuters",
+    "category": "geopolitical",
+    "timestamp": "2026-03-05T07:30:00Z"
+  },
+  {
+    "id": "ALR008",
+    "title": "Flooding shuts 12 factories in Vietnam's Binh Duong zone",
+    "message": "Heavy monsoon rains caused flooding in Binh Duong industrial zone, affecting 12 manufacturing facilities. Textile, footwear, and electronics assembly operations suspended for an estimated 5-7 days.",
+    "severity": "low",
+    "countries": ["VN"],
+    "region": "Asia",
+    "source": "Associated Press",
+    "category": "natural_disaster",
+    "timestamp": "2026-03-04T16:00:00Z"
+  },
+  {
+    "id": "ALR009",
+    "title": "US-Mexico border inspections adding hours to truck crossings",
+    "message": "Enhanced customs inspections at Laredo and El Paso crossings increasing truck transit times by 6-10 hours. Automotive parts and agricultural goods most affected. Maquiladora supply chains experiencing cascading delays.",
+    "severity": "low",
+    "countries": ["US", "MX"],
+    "region": "Americas",
+    "source": "CNBC",
+    "category": "logistics",
+    "timestamp": "2026-03-04T12:00:00Z"
+  },
+  {
+    "id": "ALR010",
+    "title": "Ransomware attack cripples Port of Santos operations",
+    "message": "Port of Santos IT systems compromised by ransomware attack. Container tracking and customs clearance systems offline for 72+ hours. Manual processing causing 4-6 day backlogs for import/export containers.",
+    "severity": "critical",
+    "countries": ["BR"],
+    "region": "Americas",
+    "source": "Bloomberg",
+    "category": "cyber",
+    "timestamp": "2026-03-04T03:00:00Z"
+  },
+  {
+    "id": "ALR011",
+    "title": "Thai auto parts makers cut output 30% on chip allocation",
+    "message": "Major Thai auto parts manufacturers report 30% production cuts due to semiconductor allocation shortages. Affects brake systems, airbag controllers, and transmission ECUs. Delivery delays of 3-4 weeks expected for Toyota and Honda supply chains.",
+    "severity": "medium",
+    "countries": ["TH"],
+    "region": "Asia",
+    "source": "Nikkei Asia",
+    "category": "supply_shortage",
+    "timestamp": "2026-03-03T09:00:00Z"
+  },
+  {
+    "id": "ALR012",
+    "title": "Felixstowe and Southampton port workers to strike for 5 days",
+    "message": "Unite union confirmed 5-day strike at Felixstowe and Southampton ports starting March 10. Combined ports handle 48% of UK container trade. Maersk and MSC already diverting vessels to Rotterdam and Antwerp.",
+    "severity": "high",
+    "countries": ["GB"],
+    "region": "Europe",
+    "source": "BBC News",
+    "category": "labor",
+    "timestamp": "2026-03-03T11:00:00Z"
+  },
+  {
+    "id": "ALR013",
+    "title": "Philippines suspends nickel mining ops, prices surge 12%",
+    "message": "Environmental compliance review forced temporary closure of 3 major nickel mining operations in Surigao del Norte. Global nickel spot prices up 12% on supply concerns. Stainless steel and EV battery producers most exposed.",
+    "severity": "medium",
+    "countries": ["PH"],
+    "region": "Asia",
+    "source": "Financial Times",
+    "category": "supply_shortage",
+    "timestamp": "2026-03-02T14:30:00Z"
+  },
+  {
+    "id": "ALR014",
+    "title": "Houthi attacks force continued Cape routing, freight up 180%",
+    "message": "Renewed Houthi attacks on commercial vessels in Bab el-Mandeb strait. CMA CGM and Maersk confirming continued Cape of Good Hope routing. Asia-Europe transit adds 12-15 days. Freight rates up 180% year-over-year.",
+    "severity": "high",
+    "countries": ["SA", "AE", "EG", "CN", "IN", "DE", "GB", "FR", "IT", "NL"],
+    "region": "MENA",
+    "source": "Reuters",
+    "category": "geopolitical",
+    "timestamp": "2026-03-02T06:00:00Z"
+  },
+  {
+    "id": "ALR015",
+    "title": "Australian spodumene prices jump 35% on Chinese stockpiling",
+    "message": "Spodumene concentrate prices jumped 35% in two weeks as Chinese battery makers accelerate stockpiling ahead of anticipated trade restrictions. Australian lithium miners operating at full capacity but unable to meet demand.",
+    "severity": "low",
+    "countries": ["AU"],
+    "region": "Oceania",
+    "source": "Bloomberg",
+    "category": "supply_shortage",
+    "timestamp": "2026-03-01T08:00:00Z"
+  },
+  {
+    "id": "ALR016",
+    "title": "Turkish lira drops 15%, suppliers demanding USD contracts",
+    "message": "Turkish lira depreciated 15% against USD in the past month. Suppliers requesting USD-denominated contracts or 20% price increases. Affects automotive textiles, steel components, and agricultural products across European OEMs.",
+    "severity": "medium",
+    "countries": ["TR"],
+    "region": "MENA",
+    "source": "Wall Street Journal",
+    "category": "financial",
+    "timestamp": "2026-03-01T10:00:00Z"
+  },
+  {
+    "id": "ALR017",
+    "title": "Intel Penang fab expansion delayed 6 months on equipment issues",
+    "message": "Intel's Penang fab expansion delayed 6 months due to equipment supply bottlenecks. Planned 20% capacity increase for advanced packaging now expected Q1 2027 instead of Q3 2026. Affects Apple and Nvidia supply chains.",
+    "severity": "low",
+    "countries": ["MY"],
+    "region": "Asia",
+    "source": "CNBC",
+    "category": "supply_shortage",
+    "timestamp": "2026-02-28T13:00:00Z"
+  },
+  {
+    "id": "ALR018",
+    "title": "Bangladesh shuts 45 garment factories after safety audit failures",
+    "message": "Government inspectors ordered temporary closure of 45 garment factories in Dhaka following structural audit failures. Affects H&M, Zara, and Primark supply chains. Reopening contingent on remediation — estimated 2-4 weeks.",
+    "severity": "medium",
+    "countries": ["BD"],
+    "region": "Asia",
+    "source": "Reuters",
+    "category": "regulatory",
+    "timestamp": "2026-02-27T07:00:00Z"
+  },
+  {
+    "id": "ALR019",
+    "title": "Eskom Stage 6 load shedding cuts SA mining output 18%",
+    "message": "Eskom implementing Stage 6 load shedding, cutting power for up to 10 hours daily. Mining and manufacturing output down 18%. Platinum, manganese, and chrome exports significantly delayed from Durban port.",
+    "severity": "high",
+    "countries": ["ZA"],
+    "region": "Africa",
+    "source": "BBC News",
+    "category": "infrastructure",
+    "timestamp": "2026-02-26T15:00:00Z"
+  },
+  {
+    "id": "ALR020",
+    "title": "Panama Canal restrictions tighten as drought worsens",
+    "message": "Panama Canal Authority reduces daily transits from 32 to 24 vessels due to worsening drought conditions. Wait times now averaging 10 days. Container lines rerouting via Suez or Cape, adding $800K per voyage in fuel costs.",
+    "severity": "medium",
+    "countries": ["US", "CN", "JP", "KR"],
+    "region": "Americas",
+    "source": "Financial Times",
+    "category": "logistics",
+    "timestamp": "2026-02-26T09:00:00Z"
+  }
+]
